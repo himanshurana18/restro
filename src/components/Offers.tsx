@@ -5,13 +5,16 @@ import { offers } from "@/data/menuData";
 import toast from "react-hot-toast";
 
 function useCountdown(endsAt?: number) {
-  const [now, setNow] = useState(() => Date.now());
+  const [mounted, setMounted] = useState(false);
+  const [now, setNow] = useState(0);
   useEffect(() => {
     if (!endsAt) return;
+    setMounted(true);
+    setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, [endsAt]);
-  if (!endsAt) return null;
+  if (!endsAt || !mounted) return null;
   const diff = Math.max(0, endsAt - now);
   const d = Math.floor(diff / 86400000);
   const h = Math.floor((diff % 86400000) / 3600000);
