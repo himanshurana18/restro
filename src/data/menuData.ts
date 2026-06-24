@@ -4,85 +4,247 @@ import pizzaImg from "@/assets/dish-pizza.jpg";
 import drinksImg from "@/assets/dish-drinks.jpg";
 import dessertImg from "@/assets/dish-dessert.jpg";
 
+export type MenuTag = "Bestseller" | "Chef's Special" | "House Special" | "Spicy" | "Seasonal";
+
 export type MenuItem = {
   id: string;
   name: string;
-  desc: string;
+  desc?: string;
   price: number;
-  category: "North Indian" | "Chinese" | "Fast Food" | "Beverages" | "Desserts";
+  category: string;
   image: string;
-  tags?: ("Bestseller" | "Chef's Special" | "New" | "Spicy")[];
+  tags?: MenuTag[];
 };
 
-export const categories = ["North Indian", "Chinese", "Fast Food", "Beverages", "Desserts"] as const;
+export const categories = [
+  "Combos",
+  "Starters",
+  "Soups",
+  "North Indian",
+  "Dals",
+  "Sabzis",
+  "Rice",
+  "Chinese",
+  "Breads",
+  "Pizza",
+  "Pasta",
+  "Burgers",
+  "Momos",
+  "Salads & Raita",
+  "Desserts",
+  "Shakes",
+  "Mocktails",
+] as const;
+
+const ni = paneerImg;
+const ch = chineseImg;
+const pz = pizzaImg;
+const dr = drinksImg;
+const ds = dessertImg;
 
 export const menu: MenuItem[] = [
-  // NORTH INDIAN
-  { id: "ni1", name: "Paneer Pasanda", desc: "Stuffed paneer dumplings in a rich cashew tomato gravy.", price: 299, category: "North Indian", image: paneerImg, tags: ["Chef's Special"] },
-  { id: "ni2", name: "Shahi Paneer", desc: "Royal Mughlai gravy with cream, cashew & golden paneer.", price: 279, category: "North Indian", image: paneerImg, tags: ["Bestseller"] },
-  { id: "ni3", name: "Paneer Tikka", desc: "Smoky tandoor-grilled paneer marinated in yogurt & spices.", price: 269, category: "North Indian", image: paneerImg, tags: ["Bestseller"] },
-  { id: "ni4", name: "Malai Chaap", desc: "Creamy soy chaap simmered in mild white kaju gravy.", price: 259, category: "North Indian", image: paneerImg },
-  { id: "ni5", name: "Kadhai Paneer", desc: "Paneer & peppers tossed in freshly ground kadhai masala.", price: 269, category: "North Indian", image: paneerImg, tags: ["Spicy"] },
-  { id: "ni6", name: "Palak Paneer", desc: "Soft paneer in silky spinach gravy with desi ghee tadka.", price: 249, category: "North Indian", image: paneerImg },
-  { id: "ni7", name: "Paneer Butter Masala", desc: "Velvety tomato-butter gravy with melt-in-mouth paneer.", price: 289, category: "North Indian", image: paneerImg, tags: ["Bestseller", "Chef's Special"] },
-  { id: "ni8", name: "Dal Makhani", desc: "Slow-cooked black lentils, finished with cream & butter.", price: 219, category: "North Indian", image: paneerImg, tags: ["Chef's Special"] },
-  { id: "ni9", name: "Mix Veg", desc: "Seasonal vegetables in aromatic homestyle masala.", price: 199, category: "North Indian", image: paneerImg },
-  { id: "ni10", name: "Jeera Rice", desc: "Long-grain basmati tempered with cumin & desi ghee.", price: 159, category: "North Indian", image: paneerImg },
-  { id: "ni11", name: "Veg Biryani", desc: "Fragrant dum-cooked basmati with vegetables & saffron.", price: 229, category: "North Indian", image: paneerImg, tags: ["Bestseller"] },
-  { id: "ni12", name: "Lacha Paratha", desc: "Flaky layered whole-wheat paratha, brushed with ghee.", price: 59, category: "North Indian", image: paneerImg },
-  { id: "ni13", name: "Butter Naan", desc: "Soft tandoor naan glazed with white butter.", price: 49, category: "North Indian", image: paneerImg },
-  { id: "ni14", name: "Rumali Roti", desc: "Wafer-thin handkerchief roti, freshly tossed.", price: 39, category: "North Indian", image: paneerImg },
+  // COMBOS
+  { id: "co1", name: "Party Combo", desc: "Chilly Paneer + Chilly Potato + Manchurian Dry + Fried Rice / Veg Noodles.", price: 599, category: "Combos", image: ch, tags: ["Chef's Special"] },
+  { id: "co2", name: "Regular Combo", desc: "Fried Rice / Chilly Garlic Fried Rice + Chilly Paneer Gravy.", price: 389, category: "Combos", image: ch, tags: ["Bestseller"] },
+  { id: "co3", name: "Value Combo", desc: "Fried Rice + Manchurian Gravy.", price: 344, category: "Combos", image: ch },
 
-  // CHINESE
-  { id: "ch1", name: "Chilly Paneer (Dry)", desc: "Crispy paneer tossed in tangy Indo-Chinese sauce.", price: 269, category: "Chinese", image: chineseImg, tags: ["Bestseller", "Spicy"] },
-  { id: "ch2", name: "Chilly Paneer (Gravy)", desc: "Saucy chilli paneer in glossy schezwan gravy.", price: 279, category: "Chinese", image: chineseImg },
-  { id: "ch3", name: "Chilly Chaap (Dry)", desc: "Crispy soy chaap wok-tossed with chilli & garlic.", price: 259, category: "Chinese", image: chineseImg, tags: ["Spicy"] },
-  { id: "ch4", name: "Chilly Chaap (Gravy)", desc: "Hot & sour chaap in glossy Indo-Chinese gravy.", price: 269, category: "Chinese", image: chineseImg },
-  { id: "ch5", name: "Veg Manchurian", desc: "Crispy veg dumplings in tangy Manchurian sauce.", price: 229, category: "Chinese", image: chineseImg, tags: ["Bestseller"] },
-  { id: "ch6", name: "Veg Fried Rice", desc: "Wok-tossed basmati with crunchy veggies & soy.", price: 199, category: "Chinese", image: chineseImg },
-  { id: "ch7", name: "Veg Hakka Noodles", desc: "Classic stir-fried noodles with garden vegetables.", price: 199, category: "Chinese", image: chineseImg, tags: ["Bestseller"] },
-  { id: "ch8", name: "Spring Rolls", desc: "Crispy golden rolls stuffed with veggies, sweet chilli dip.", price: 179, category: "Chinese", image: chineseImg },
+  // STARTERS — Swaad Ki Shuruaat
+  { id: "st1", name: "Achari Paneer Tikka", price: 554, category: "Starters", image: ni },
+  { id: "st2", name: "Afghani Paneer Tikka", price: 569, category: "Starters", image: ni },
+  { id: "st3", name: "Harabhara Kabab", price: 524, category: "Starters", image: ni },
+  { id: "st4", name: "Hariyali Paneer Tikka", price: 554, category: "Starters", image: ni },
+  { id: "st5", name: "Malai Paneer Tikka", price: 569, category: "Starters", image: ni },
+  { id: "st6", name: "Mushroom Tikka", price: 524, category: "Starters", image: ni },
+  { id: "st7", name: "Paneer Tikka", price: 539, category: "Starters", image: ni, tags: ["Bestseller"] },
+  { id: "st8", name: "Seekh Kabab", price: 494, category: "Starters", image: ni },
+  { id: "st9", name: "Special Dahi Kebab", price: 524, category: "Starters", image: ni },
+  { id: "st10", name: "Stuffed Aloo", price: 524, category: "Starters", image: ni },
+  { id: "st11", name: "Stuffed Hariyal Chaap", price: 524, category: "Starters", image: ni },
+  { id: "st12", name: "Stuffed Malai Chaap", price: 524, category: "Starters", image: ni },
+  { id: "st13", name: "Stuffed Tandoori Chaap", price: 494, category: "Starters", image: ni },
+  { id: "st14", name: "Corn Seekh Kebab", price: 539, category: "Starters", image: ni },
+  { id: "st15", name: "Tandoori Platter", desc: "Paneer Tikka, Malai Tikka, Soya Chaap, Dahi Kebab, Harabhara Kebab, Mushroom Tikka — 2pc each.", price: 749, category: "Starters", image: ni, tags: ["Chef's Special"] },
 
-  // FAST FOOD
-  { id: "ff1", name: "Classic Veg Burger", desc: "Crispy veggie patty, fresh lettuce, signature sauce.", price: 149, category: "Fast Food", image: pizzaImg },
-  { id: "ff2", name: "Cheese Burst Burger", desc: "Loaded paneer patty with double cheese & jalapeños.", price: 189, category: "Fast Food", image: pizzaImg, tags: ["Bestseller"] },
-  { id: "ff3", name: "Steamed Veg Momos", desc: "Pillowy dumplings stuffed with cabbage & herbs.", price: 139, category: "Fast Food", image: pizzaImg, tags: ["Bestseller"] },
-  { id: "ff4", name: "Fried Crispy Momos", desc: "Golden-fried momos served with fiery red chutney.", price: 159, category: "Fast Food", image: pizzaImg, tags: ["Spicy"] },
-  { id: "ff5", name: "White Sauce Pasta", desc: "Creamy béchamel pasta with herbs & parmesan.", price: 219, category: "Fast Food", image: pizzaImg },
-  { id: "ff6", name: "Pink Sauce Pasta", desc: "Classic pink sauce pasta with veggies & basil.", price: 229, category: "Fast Food", image: pizzaImg, tags: ["Chef's Special"] },
-  { id: "ff7", name: "Cheese Mushroom Roll", desc: "Crispy roll filled with cheesy garlic mushrooms.", price: 169, category: "Fast Food", image: pizzaImg },
-  { id: "ff8", name: "Arabian Veg Delight Pizza", desc: "Hummus base, olives, sun-dried tomato, feta.", price: 349, category: "Fast Food", image: pizzaImg, tags: ["Chef's Special"] },
-  { id: "ff9", name: "Italian Veg Pizza", desc: "San Marzano sauce, mozzarella, basil, peppers.", price: 329, category: "Fast Food", image: pizzaImg, tags: ["Bestseller"] },
+  // SOUPS — Worth Sipping Soups
+  { id: "sp1", name: "Cream Of Mushroom Soup", price: 284, category: "Soups", image: ni },
+  { id: "sp2", name: "Hot N Sour Soup", price: 269, category: "Soups", image: ni, tags: ["Spicy"] },
+  { id: "sp3", name: "Manchow Soup", price: 269, category: "Soups", image: ni },
+  { id: "sp4", name: "Sweet Corn Soup", price: 269, category: "Soups", image: ni },
+  { id: "sp5", name: "Tomato Soup", price: 284, category: "Soups", image: ni },
 
-  // BEVERAGES
-  { id: "bv1", name: "Cold Coffee", desc: "Frothy iced coffee blended with ice cream.", price: 159, category: "Beverages", image: drinksImg, tags: ["Bestseller"] },
-  { id: "bv2", name: "Blue Lagoon", desc: "Refreshing blue mocktail with lemon & soda fizz.", price: 139, category: "Beverages", image: drinksImg },
-  { id: "bv3", name: "Swirl Shakes", desc: "Choose your flavour: Oreo, Kitkat, Chocolate.", price: 169, category: "Beverages", image: drinksImg, tags: ["Bestseller"] },
-  { id: "bv4", name: "Fresh Lime Soda", desc: "Sweet • salt • sparkling — your favorite combo.", price: 89, category: "Beverages", image: drinksImg },
-  { id: "bv5", name: "Pina Colada Mocktail", desc: "Tropical pineapple + coconut cream blend.", price: 159, category: "Beverages", image: drinksImg, tags: ["Chef's Special"] },
-  { id: "bv6", name: "Mint Mojito", desc: "Crushed mint, lime & soda — pure freshness.", price: 139, category: "Beverages", image: drinksImg, tags: ["Bestseller"] },
-  { id: "bv7", name: "Mango Lassi", desc: "Thick chilled yogurt blended with alphonso mango.", price: 129, category: "Beverages", image: drinksImg },
-  { id: "bv8", name: "Rose Milk", desc: "Chilled milk with rose syrup & basil seeds.", price: 99, category: "Beverages", image: drinksImg },
+  // NORTH INDIAN — Rasoi Ke Paneer Vishesh
+  { id: "ni1", name: "Kadhai Paneer", price: 539, category: "North Indian", image: ni },
+  { id: "ni2", name: "Malai Kofta", price: 554, category: "North Indian", image: ni },
+  { id: "ni3", name: "Palak Paneer", price: 539, category: "North Indian", image: ni, tags: ["Seasonal"] },
+  { id: "ni4", name: "Paneer Butter Masala", price: 524, category: "North Indian", image: ni, tags: ["Bestseller"] },
+  { id: "ni5", name: "Paneer Do Pyazza", price: 539, category: "North Indian", image: ni },
+  { id: "ni6", name: "Paneer Korma", price: 554, category: "North Indian", image: ni },
+  { id: "ni7", name: "Paneer Lababdaar", price: 539, category: "North Indian", image: ni },
+  { id: "ni8", name: "Paneer Makhani", price: 524, category: "North Indian", image: ni },
+  { id: "ni9", name: "Paneer Pasanda", price: 578, category: "North Indian", image: ni, tags: ["Bestseller"] },
+  { id: "ni10", name: "Paneer Tikka Masala", price: 539, category: "North Indian", image: ni },
+  { id: "ni11", name: "Shahi Paneer", price: 509, category: "North Indian", image: ni },
+
+  // DALS — Dil Se Desi
+  { id: "dl1", name: "Dal Handi", price: 494, category: "Dals", image: ni },
+  { id: "dl2", name: "Dal Makhani", price: 445, category: "Dals", image: ni, tags: ["Bestseller"] },
+  { id: "dl3", name: "Dal Tadka", price: 413, category: "Dals", image: ni },
+  { id: "dl4", name: "Dhaba Dal", price: 443, category: "Dals", image: ni },
+  { id: "dl5", name: "Pindi Chana", price: 449, category: "Dals", image: ni },
+
+  // SABZIS — Sabzion Ki Bahar
+  { id: "sb1", name: "Aloo Gobhi", price: 477, category: "Sabzis", image: ni },
+  { id: "sb2", name: "Dum Aloo", price: 477, category: "Sabzis", image: ni },
+  { id: "sb3", name: "Gobhi Masala", price: 509, category: "Sabzis", image: ni },
+  { id: "sb4", name: "Kali Mirch Chaap", price: 509, category: "Sabzis", image: ni },
+  { id: "sb5", name: "Kashmiri Dum Aloo", price: 318, category: "Sabzis", image: ni },
+  { id: "sb6", name: "Matar Masala", price: 434, category: "Sabzis", image: ni },
+  { id: "sb7", name: "Matar Mushroom", price: 477, category: "Sabzis", image: ni },
+  { id: "sb8", name: "Mix Vegetable", price: 434, category: "Sabzis", image: ni },
+  { id: "sb9", name: "Mushroom Masala", price: 339, category: "Sabzis", image: ni },
+  { id: "sb10", name: "Palak Corn", price: 509, category: "Sabzis", image: ni },
+  { id: "sb11", name: "Soya Chaap Masala", price: 477, category: "Sabzis", image: ni },
+
+  // RICE — Basmati Ki Khushboo
+  { id: "rc1", name: "Dum Biryani", price: 449, category: "Rice", image: ni, tags: ["Bestseller"] },
+  { id: "rc2", name: "Jeera Rice", price: 299, category: "Rice", image: ni },
+  { id: "rc3", name: "Matar Pulao", price: 338, category: "Rice", image: ni },
+  { id: "rc4", name: "Steam Rice", price: 278, category: "Rice", image: ni },
+  { id: "rc5", name: "Vegetable Pulao", price: 344, category: "Rice", image: ni },
+
+  // CHINESE — Chalo Chale China Town
+  { id: "cn1", name: "Chilly Chaap Dry", price: 374, category: "Chinese", image: ch },
+  { id: "cn2", name: "Chilly Chaap Gravy", price: 389, category: "Chinese", image: ch },
+  { id: "cn3", name: "Chilly Garlic Fried Rice", price: 389, category: "Chinese", image: ch },
+  { id: "cn4", name: "Chilly Garlic Noodles", price: 404, category: "Chinese", image: ch },
+  { id: "cn5", name: "Chilly Mushroom Dry", price: 419, category: "Chinese", image: ch },
+  { id: "cn6", name: "Chilly Mushroom Gravy", price: 434, category: "Chinese", image: ch },
+  { id: "cn7", name: "Chilly Paneer Dry", price: 419, category: "Chinese", image: ch, tags: ["Bestseller", "Spicy"] },
+  { id: "cn8", name: "Chilly Paneer Gravy", price: 434, category: "Chinese", image: ch },
+  { id: "cn9", name: "Chilly Potato", price: 374, category: "Chinese", image: ch },
+  { id: "cn10", name: "Classic French Fries", price: 284, category: "Chinese", image: ch },
+  { id: "cn11", name: "Crispy Corn", price: 259, category: "Chinese", image: ch },
+  { id: "cn12", name: "Honey Chilli Potato", price: 389, category: "Chinese", image: ch },
+  { id: "cn13", name: "Manchurian Dry", price: 374, category: "Chinese", image: ch },
+  { id: "cn14", name: "Manchurian Gravy", price: 389, category: "Chinese", image: ch },
+  { id: "cn15", name: "Mix Veg Hot Garlic Sauce", price: 449, category: "Chinese", image: ch, tags: ["Spicy"] },
+  { id: "cn16", name: "Peri Peri Fries", price: 299, category: "Chinese", image: ch },
+  { id: "cn17", name: "Schezwan Fried Rice", price: 389, category: "Chinese", image: ch },
+  { id: "cn18", name: "Schezwan Noodles", price: 404, category: "Chinese", image: ch },
+  { id: "cn19", name: "Veg Fried Rice", price: 359, category: "Chinese", image: ch },
+  { id: "cn20", name: "Veg Hakka Noodles", price: 389, category: "Chinese", image: ch },
+  { id: "cn21", name: "Veg Noodles", price: 359, category: "Chinese", image: ch },
+  { id: "cn22", name: "Veg Spring Roll", price: 359, category: "Chinese", image: ch },
+
+  // BREADS — Bread-o-Mania
+  { id: "br1", name: "Aloo Stuff Naan", price: 143, category: "Breads", image: ni },
+  { id: "br2", name: "Aloo Stuff Parantha", price: 143, category: "Breads", image: ni },
+  { id: "br3", name: "Butter Naan", price: 93, category: "Breads", image: ni, tags: ["Bestseller"] },
+  { id: "br4", name: "Butter Roti", price: 53, category: "Breads", image: ni },
+  { id: "br5", name: "Garlic Naan", price: 119, category: "Breads", image: ni },
+  { id: "br6", name: "Gobhi Stuff Naan", price: 143, category: "Breads", image: ni },
+  { id: "br7", name: "Gobhi Stuff Parantha", price: 143, category: "Breads", image: ni },
+  { id: "br8", name: "Laccha Parantha", price: 83, category: "Breads", image: ni },
+  { id: "br9", name: "Methi Parantha", price: 90, category: "Breads", image: ni },
+  { id: "br10", name: "Missi Roti", price: 83, category: "Breads", image: ni },
+  { id: "br11", name: "Plain Naan", price: 74, category: "Breads", image: ni },
+  { id: "br12", name: "Plain Roti", price: 45, category: "Breads", image: ni },
+  { id: "br13", name: "Pudina Parantha", price: 87, category: "Breads", image: ni },
+  { id: "br14", name: "Pyaaj Stuff Naan", price: 143, category: "Breads", image: ni },
+  { id: "br15", name: "Pyaaj Stuff Parantha", price: 143, category: "Breads", image: ni },
+  { id: "br16", name: "Special Paneer Kulcha", price: 149, category: "Breads", image: ni },
+  { id: "br17", name: "Special Paneer Parantha", price: 149, category: "Breads", image: ni },
+
+  // PIZZA — Pizza Mania
+  { id: "pz1", name: "Chef Special", desc: "BBQ Sauce, Sweet Corn, Baby Corn, Olives, Tomato, Paneer, Rocket Chilly.", price: 777, category: "Pizza", image: pz, tags: ["Chef's Special"] },
+  { id: "pz2", name: "Double Trouble", desc: "2 toppings of your choice.", price: 509, category: "Pizza", image: pz },
+  { id: "pz3", name: "Farmhouse", desc: "Onion, Tomato, Corn, Capsicum.", price: 584, category: "Pizza", image: pz },
+  { id: "pz4", name: "Hum Paanch", desc: "5 toppings of your choice.", price: 674, category: "Pizza", image: pz },
+  { id: "pz5", name: "Margherita", price: 344, category: "Pizza", image: pz },
+  { id: "pz6", name: "Mushroom Ghar", price: 599, category: "Pizza", image: pz },
+  { id: "pz7", name: "Paneer Ka Pyaar", price: 644, category: "Pizza", image: pz },
+  { id: "pz8", name: "Pineapple Special", price: 674, category: "Pizza", image: pz },
+  { id: "pz9", name: "Royal Serve", price: 749, category: "Pizza", image: pz },
+  { id: "pz10", name: "Soya Lover", price: 777, category: "Pizza", image: pz },
+  { id: "pz11", name: "Tandoor Se Paneer", price: 777, category: "Pizza", image: pz, tags: ["Chef's Special"] },
+  { id: "pz12", name: "Tangy Tongue", price: 674, category: "Pizza", image: pz },
+
+  // PASTA — The Pasta Palette
+  { id: "ps1", name: "Mixed Sauce Pasta", price: 299, category: "Pasta", image: pz },
+  { id: "ps2", name: "Red Sauce Pasta", price: 254, category: "Pasta", image: pz },
+  { id: "ps3", name: "White Sauce Pasta", price: 269, category: "Pasta", image: pz },
+
+  // BURGERS — Big Bite Burger
+  { id: "bg1", name: "Aloo Tikki Burger", price: 119, category: "Burgers", image: pz },
+  { id: "bg2", name: "Classic Veg Burger", price: 134, category: "Burgers", image: pz },
+  { id: "bg3", name: "Maharaja Burger", price: 224, category: "Burgers", image: pz, tags: ["Chef's Special"] },
+  { id: "bg4", name: "Spicy Paneer Burger", price: 149, category: "Burgers", image: pz, tags: ["Spicy"] },
+  { id: "bg5", name: "Unlimited Cheese Burger", price: 209, category: "Burgers", image: pz },
+
+  // MOMOS — Momo Magic
+  { id: "mo1", name: "Afghani Momos", price: 374, category: "Momos", image: ch, tags: ["Chef's Special"] },
+  { id: "mo2", name: "Kurkure Momos", price: 299, category: "Momos", image: ch },
+  { id: "mo3", name: "Kurkure Paneer Momos", price: 389, category: "Momos", image: ch },
+  { id: "mo4", name: "Paneer Momos", price: 344, category: "Momos", image: ch },
+  { id: "mo5", name: "Steamed Momos", price: 224, category: "Momos", image: ch },
+  { id: "mo6", name: "Tandoori Momos", price: 374, category: "Momos", image: ch },
+
+  // SALADS & RAITA
+  { id: "sl1", name: "Boondi Raita", price: 224, category: "Salads & Raita", image: ni },
+  { id: "sl2", name: "Cucumber Salad", price: 165, category: "Salads & Raita", image: ni },
+  { id: "sl3", name: "Green Salad", price: 165, category: "Salads & Raita", image: ni },
+  { id: "sl4", name: "Mix Raita", price: 224, category: "Salads & Raita", image: ni },
+  { id: "sl5", name: "Onion Salad", price: 165, category: "Salads & Raita", image: ni },
+  { id: "sl6", name: "Pineapple Raita", price: 224, category: "Salads & Raita", image: ni },
+  { id: "sl7", name: "Plain Papad (2pcs)", price: 104, category: "Salads & Raita", image: ni },
+  { id: "sl8", name: "Masala Papad (2pcs)", price: 134, category: "Salads & Raita", image: ni },
 
   // DESSERTS
-  { id: "ds1", name: "Sizzling Brownie", desc: "Warm brownie, vanilla ice cream, chocolate sauce.", price: 199, category: "Desserts", image: dessertImg, tags: ["Bestseller", "Chef's Special"] },
-  { id: "ds2", name: "Gulab Jamun with Ice Cream", desc: "Warm gulab jamun paired with cold vanilla.", price: 159, category: "Desserts", image: dessertImg },
-  { id: "ds3", name: "Choco Lava Cake", desc: "Molten chocolate centre, dusted with cocoa.", price: 179, category: "Desserts", image: dessertImg, tags: ["Bestseller"] },
+  { id: "ds1", name: "Gulab Jamun (2pcs)", price: 147, category: "Desserts", image: ds, tags: ["Bestseller"] },
+  { id: "ds2", name: "Ice Cream Double Scoop", price: 194, category: "Desserts", image: ds },
+  { id: "ds3", name: "Ice Cream Single Scoop", price: 149, category: "Desserts", image: ds },
+  { id: "ds4", name: "Gajar Ka Halwa (100g)", price: 149, category: "Desserts", image: ds, tags: ["Seasonal"] },
+  { id: "ds5", name: "Moong Dal Ka Halwa (100g)", price: 149, category: "Desserts", image: ds },
+
+  // SHAKES — Swirly Shakes
+  { id: "sh1", name: "Blueberry Shake", price: 284, category: "Shakes", image: dr },
+  { id: "sh2", name: "Chocolate Shake", price: 299, category: "Shakes", image: dr, tags: ["Bestseller"] },
+  { id: "sh3", name: "Classic Cold Coffee", price: 209, category: "Shakes", image: dr },
+  { id: "sh4", name: "Cold Drink", price: 49, category: "Shakes", image: dr },
+  { id: "sh5", name: "Mango Shake", price: 239, category: "Shakes", image: dr },
+
+  // MOCKTAILS — Sip'n'Chill Zone
+  { id: "mc1", name: "Black Currant Mojito", price: 284, category: "Mocktails", image: dr },
+  { id: "mc2", name: "Blueberry Sparkling", price: 189, category: "Mocktails", image: dr },
+  { id: "mc3", name: "Cinderella", price: 269, category: "Mocktails", image: dr },
+  { id: "mc4", name: "Green Apple Mojito", price: 284, category: "Mocktails", image: dr },
+  { id: "mc5", name: "Ice Tea", price: 194, category: "Mocktails", image: dr },
+  { id: "mc6", name: "Kala Khatta (Anantra Special)", price: 284, category: "Mocktails", image: dr, tags: ["House Special"] },
+  { id: "mc7", name: "Kiwi Cooler", price: 269, category: "Mocktails", image: dr },
+  { id: "mc8", name: "Lemon Ice Tea", price: 194, category: "Mocktails", image: dr },
+  { id: "mc9", name: "Light Burst", price: 179, category: "Mocktails", image: dr },
+  { id: "mc10", name: "Orange Mojito", price: 269, category: "Mocktails", image: dr },
+  { id: "mc11", name: "Rainbow Paradise", price: 299, category: "Mocktails", image: dr, tags: ["Chef's Special"] },
+  { id: "mc12", name: "Sparkling Peach", price: 284, category: "Mocktails", image: dr },
+  { id: "mc13", name: "Strawberry Blue", price: 189, category: "Mocktails", image: dr },
+  { id: "mc14", name: "Virgin Mojito", price: 269, category: "Mocktails", image: dr, tags: ["Bestseller"] },
+  { id: "mc15", name: "Virgin Pina Colada", price: 299, category: "Mocktails", image: dr },
+  { id: "mc16", name: "Watermelon Mojito", price: 269, category: "Mocktails", image: dr },
 ];
 
 export const offers = [
-  { id: "o1", title: "Weekday Delight", desc: "Flat 10% off on dine-in, Mon–Thu (lunch).", code: "WEEK10", endsAt: Date.now() + 1000 * 60 * 60 * 24 * 7 },
-  { id: "o2", title: "Birthday Treat", desc: "Free dessert + photo memory on your birthday.", code: "BDAY24" },
-  { id: "o3", title: "Family Combo", desc: "Meal for 4 — starter, mains, naan, dessert at ₹999.", code: "FAM999" },
+  { id: "o1", title: "Party Combo", desc: "Chilly Paneer + Chilly Potato + Manchurian + Rice/Noodles — feast for the table.", code: "PARTY599", endsAt: Date.now() + 1000 * 60 * 60 * 24 * 7 },
+  { id: "o2", title: "Birthday Treat", desc: "Free dessert + cake-cutting setup on your birthday.", code: "BDAYANANTRA" },
+  { id: "o3", title: "Value Combo", desc: "Fried Rice + Manchurian Gravy — quick and satisfying at ₹344.", code: "VALUE344" },
 ];
 
 export const reviews = [
-  { name: "Aarav Sharma", rating: 5, date: "2 weeks ago", text: "The Paneer Butter Masala here is unreal — like grandma's recipe but better. Ambience is super Instagrammable." },
-  { name: "Priya Mehta", rating: 5, date: "1 month ago", text: "Perfect date-night spot. Lighting, food, service — all on point. The mocktails are 🤌" },
-  { name: "Rohan Verma", rating: 4, date: "3 weeks ago", text: "Best Chilly Paneer in town. Family loved the cozy vibe. Will be back!" },
-  { name: "Ishita Kapoor", rating: 5, date: "5 days ago", text: "Booked for my mom's birthday — they decorated the table and gifted dessert. So sweet 🥹" },
-  { name: "Karan Singh", rating: 5, date: "2 months ago", text: "100% veg done right. Pure desi ghee actually tastes like it. Dal Makhani is legendary." },
-  { name: "Sneha Joshi", rating: 4, date: "1 week ago", text: "Loved the Sizzling Brownie. The interiors feel like a luxury cafe — totally worth it." },
+  { name: "Neha Saini", rating: 5, date: "2 weeks ago", text: "Very nice ambience and service, food quality and quantity both are good." },
+  { name: "Anil Garg", rating: 4, date: "1 month ago", text: "Good infrastructure, pleasant environment, service staff good." },
+  { name: "Riya Aggarwal", rating: 5, date: "3 weeks ago", text: "Loved the Paneer Pasanda and the Kala Khatta mojito — pure veg done so beautifully. Interiors are stunning!" },
+  { name: "Mohit Tyagi", rating: 5, date: "1 week ago", text: "Came for a family dinner — Dal Makhani and Butter Naan were outstanding. Scallop wall and hanging plants give such a premium feel." },
+  { name: "Simran Kaur", rating: 5, date: "5 days ago", text: "Best veg restaurant in Raj Nagar by far. The Tandoori Platter is a must-try and service was warm and quick." },
+  { name: "Aakash Bansal", rating: 4, date: "2 months ago", text: "Great spot for date nights. Lighting, music and the Sizzling Brownie made the evening perfect." },
 ];
 
 export const galleryImages = [

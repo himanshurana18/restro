@@ -1,27 +1,36 @@
-// Central restaurant config — edit values to update site-wide.
+// Central restaurant config — real data for Anantra Cafe & Kitchen.
 export const RESTAURANT = {
   name: "Anantra Cafe & Kitchen",
-  tagline: "Where flavor meets warmth.",
-  shortTag: "100% Vegetarian • Pure Desi Ghee",
-  phone: "+91 98765 43210",
-  whatsapp: "919876543210", // digits only for wa.me link
+  tagline: "Where Every Bite Tells a Story",
+  shortTag: "100% Pure Veg · Raj Nagar, Ghaziabad",
+  phone: "+91 89205 82296",
+  whatsapp: "918920582296", // digits only for wa.me link
   email: "hello@anantracafe.com",
-  address: "Plot 12, Food Street, Sector 18, Noida, UP 201301",
+  address:
+    "C-59, RDC, Sector 15, Sector 10, Raj Nagar, Ghaziabad, Uttar Pradesh 201002",
   instagram: "https://instagram.com/anantra_cafe",
   facebook: "https://facebook.com/anantracafe",
   zomato: "https://zomato.com",
   swiggy: "https://swiggy.com",
-  mapsUrl: "https://maps.google.com/?q=Anantra+Cafe+Kitchen",
+  magicpin: "https://magicpin.in",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Anantra+Cafe+%26+Kitchen+C-59+RDC+Raj+Nagar+Ghaziabad",
   mapsEmbed:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.123!2d77.32!3d28.57!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDM0JzEyLjAiTiA3N8KwMTknMTIuMCJF!5e0!3m2!1sen!2sin!4v1700000000000",
+    "https://www.google.com/maps?q=C-59,+RDC,+Sector+15,+Raj+Nagar,+Ghaziabad,+Uttar+Pradesh+201002&output=embed",
+  ratings: {
+    google: 4.0,
+    zomato: 3.9,
+    swiggy: 4.1,
+    magicpin: 3.7,
+  },
   hours: [
     { day: "Mon", open: "11:00", close: "23:00" },
     { day: "Tue", open: "11:00", close: "23:00" },
     { day: "Wed", open: "11:00", close: "23:00" },
     { day: "Thu", open: "11:00", close: "23:00" },
-    { day: "Fri", open: "11:00", close: "23:30" },
-    { day: "Sat", open: "10:00", close: "23:30" },
-    { day: "Sun", open: "10:00", close: "23:00" },
+    { day: "Fri", open: "11:00", close: "23:00" },
+    { day: "Sat", open: "11:00", close: "23:00" },
+    { day: "Sun", open: "11:00", close: "23:00" },
   ],
 };
 
