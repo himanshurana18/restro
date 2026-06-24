@@ -12,7 +12,7 @@ export default function Menu() {
 
   const items = useMemo(() => {
     const base = q.trim()
-      ? menu.filter((m) => m.name.toLowerCase().includes(q.toLowerCase()) || m.desc.toLowerCase().includes(q.toLowerCase()))
+      ? menu.filter((m) => m.name.toLowerCase().includes(q.toLowerCase()) || (m.desc ?? "").toLowerCase().includes(q.toLowerCase()))
       : menu.filter((m) => m.category === active);
     return base;
   }, [active, q]);
