@@ -1,16 +1,24 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Instagram, X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
-import heroImg from "@/assets/hero-interior.jpg";
-import paneerImg from "@/assets/dish-paneer.jpg";
+import heroImg from "@/assets/hero-interior.jpeg";
+import Img from "@/assets/interior.jpeg";
+import paneerImg from "@/assets/dish-paneer.jpeg";
 import chineseImg from "@/assets/dish-chinese.jpg";
 import pizzaImg from "@/assets/dish-pizza.jpg";
 import drinksImg from "@/assets/dish-drinks.jpg";
 import dessertImg from "@/assets/dish-dessert.jpg";
 import foodHero from "@/assets/food-hero.jpg.asset.json";
+import event1 from "@/assets/event1.jpeg";
+import event2 from "@/assets/event2.jpeg";
+import event3 from "@/assets/event3.jpeg";
 
 const items = [
+  { src: event1, cat: "Events" },
+  { src: event2, cat: "Events" },
+  { src: event3, cat: "Events" },
   { src: heroImg, cat: "Ambience" },
+  { src: Img, cat: "Ambience" },
   { src: paneerImg, cat: "Food" },
   { src: chineseImg, cat: "Food" },
   { src: pizzaImg, cat: "Food" },
@@ -30,7 +38,8 @@ export default function Gallery() {
   const visible = filter === "All" ? items : items.filter((i) => i.cat === filter);
 
   const next = () => setLightbox((v) => (v === null ? null : (v + 1) % visible.length));
-  const prev = () => setLightbox((v) => (v === null ? null : (v - 1 + visible.length) % visible.length));
+  const prev = () =>
+    setLightbox((v) => (v === null ? null : (v - 1 + visible.length) % visible.length));
 
   return (
     <section id="gallery" className="section-pad">
@@ -50,7 +59,9 @@ export default function Gallery() {
               className={`rounded-full px-5 py-2 text-sm font-medium transition-all ${
                 filter === c ? "bg-gradient-gold text-primary-foreground shadow-glow" : "glass"
               }`}
-            >{c}</button>
+            >
+              {c}
+            </button>
           ))}
         </div>
 
@@ -67,7 +78,12 @@ export default function Gallery() {
                 onClick={() => setLightbox(i)}
                 className="group relative block w-full break-inside-avoid rounded-2xl overflow-hidden ring-1 ring-border hover-lift"
               >
-                <img src={it.src} alt={it.cat} loading="lazy" className="w-full h-auto transition-transform duration-700 group-hover:scale-105" />
+                <img
+                  src={it.src}
+                  alt={it.cat}
+                  loading="lazy"
+                  className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4">
                   <span className="text-xs uppercase tracking-widest text-gold">{it.cat}</span>
                   <ZoomIn className="h-5 w-5 text-gold" />
@@ -80,7 +96,8 @@ export default function Gallery() {
         <div className="mt-12 text-center">
           <a
             href="https://instagram.com/anantra_cafe"
-            target="_blank" rel="noreferrer"
+            target="_blank"
+            rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 font-semibold hover:bg-card"
           >
             <Instagram className="h-4 w-4 text-gold" /> Follow us @anantra_cafe
@@ -91,13 +108,42 @@ export default function Gallery() {
       <AnimatePresence>
         {lightbox !== null && (
           <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
             onClick={() => setLightbox(null)}
           >
-            <button onClick={(e) => { e.stopPropagation(); setLightbox(null); }} aria-label="Close" className="absolute top-6 right-6 h-12 w-12 rounded-full glass inline-flex items-center justify-center"><X /></button>
-            <button onClick={(e) => { e.stopPropagation(); prev(); }} aria-label="Previous" className="absolute left-4 md:left-8 h-12 w-12 rounded-full glass inline-flex items-center justify-center"><ChevronLeft /></button>
-            <button onClick={(e) => { e.stopPropagation(); next(); }} aria-label="Next" className="absolute right-4 md:right-8 h-12 w-12 rounded-full glass inline-flex items-center justify-center"><ChevronRight /></button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightbox(null);
+              }}
+              aria-label="Close"
+              className="absolute top-6 right-6 h-12 w-12 rounded-full glass inline-flex items-center justify-center"
+            >
+              <X />
+            </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                prev();
+              }}
+              aria-label="Previous"
+              className="absolute left-4 md:left-8 h-12 w-12 rounded-full glass inline-flex items-center justify-center"
+            >
+              <ChevronLeft />
+            </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                next();
+              }}
+              aria-label="Next"
+              className="absolute right-4 md:right-8 h-12 w-12 rounded-full glass inline-flex items-center justify-center"
+            >
+              <ChevronRight />
+            </button>
             <motion.img
               key={lightbox}
               initial={{ opacity: 0, scale: 0.95 }}

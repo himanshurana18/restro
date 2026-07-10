@@ -1,12 +1,19 @@
 import { motion } from "framer-motion";
 import { ChevronDown, Leaf, Sparkles } from "lucide-react";
-import heroImg from "@/assets/hero-interior.jpg";
+import heroImg from "@/assets/hero-interior.jpeg";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
+    <section
+      id="home"
+      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden"
+    >
       <div className="absolute inset-0">
-        <img src={heroImg} alt="Cozy cafe interior" className="h-full w-full object-cover scale-110" />
+        <img
+          src={heroImg}
+          alt="Cozy cafe interior"
+          className="h-full w-full object-cover scale-110"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/55 to-background" />
         <div className="absolute inset-0 bg-gradient-radial-gold opacity-60" />
       </div>
@@ -14,7 +21,10 @@ export default function Hero() {
       {/* Floating ambient orbs */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -top-20 -left-20 h-80 w-80 rounded-full bg-gold/15 blur-3xl animate-float" />
-        <div className="absolute bottom-10 right-0 h-96 w-96 rounded-full bg-accent/15 blur-3xl animate-float" style={{ animationDelay: "1.5s" }} />
+        <div
+          className="absolute bottom-10 right-0 h-96 w-96 rounded-full bg-accent/15 blur-3xl animate-float"
+          style={{ animationDelay: "1.5s" }}
+        />
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl px-6 text-center pt-24 pb-16">
@@ -38,7 +48,9 @@ export default function Hero() {
         >
           <span className="block text-foreground">Taste the</span>
           <span className="block text-gradient-gold">Anantra</span>
-          <span className="block font-script text-3xl sm:text-5xl text-cream/90 mt-2">experience</span>
+          <span className="block font-script text-3xl sm:text-5xl text-cream/90 mt-2">
+            experience
+          </span>
         </motion.h1>
 
         <motion.p
@@ -47,8 +59,9 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.45 }}
           className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto"
         >
-          A vegetarian multi-cuisine cafe where every dish is crafted with love, pure desi ghee, and a sprinkle of magic.
-          From soulful North Indian to fiery Indo-Chinese — your new favourite table awaits.
+          A vegetarian multi-cuisine cafe where every dish is crafted with love, pure desi ghee, and
+          a sprinkle of magic. From soulful North Indian to fiery Indo-Chinese — your new favourite
+          table awaits.
         </motion.p>
 
         <motion.div

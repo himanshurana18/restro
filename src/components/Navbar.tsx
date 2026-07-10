@@ -50,11 +50,19 @@ export default function Navbar() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center gap-3 group">
             <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-gold shadow-glow overflow-hidden ring-1 ring-gold/40">
-              <img src={logo.url} alt="Anantra logo" className="h-full w-full object-cover opacity-90" />
+              {/* <img
+                src={logo.url}
+                alt="Anantra logo"
+                className="h-full w-full object-cover opacity-90"
+              /> */}
             </span>
             <span className="flex flex-col leading-tight">
-              <span className="font-display text-lg sm:text-xl font-semibold text-gradient-gold">Anantra</span>
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-muted-foreground">Cafe & Kitchen</span>
+              <span className="font-display text-lg sm:text-xl font-semibold text-gradient-gold">
+                Anantra
+              </span>
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                Cafe & Kitchen
+              </span>
             </span>
           </a>
 
@@ -68,7 +76,9 @@ export default function Navbar() {
                 {n.label}
                 <span
                   className={`absolute left-3 right-3 -bottom-0.5 h-px bg-gradient-gold origin-left transition-transform duration-300 ${
-                    active === n.href.replace("#", "") ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    active === n.href.replace("#", "")
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
               </a>

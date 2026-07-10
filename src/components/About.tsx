@@ -1,15 +1,27 @@
 import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { Leaf, Flame, Sparkles, Heart } from "lucide-react";
-import heroImg from "@/assets/hero-interior.jpg";
+import heroImg from "@/assets/hero-interior.jpeg";
 import paneerImg from "@/assets/dish-paneer.jpg";
 import drinksImg from "@/assets/dish-drinks.jpg";
 
 const highlights = [
-  { icon: Leaf, title: "100% Vegetarian", desc: "Every dish, every sauce — pure veg, no exceptions." },
+  {
+    icon: Leaf,
+    title: "100% Vegetarian",
+    desc: "Every dish, every sauce — pure veg, no exceptions.",
+  },
   { icon: Flame, title: "Pure Desi Ghee", desc: "Traditional cooking in real, slow-churned ghee." },
-  { icon: Sparkles, title: "Fresh Ingredients", desc: "Sourced daily from local farms & spice markets." },
-  { icon: Heart, title: "Cozy Ambience", desc: "Warm lighting, plush seating, Instagram-worthy corners." },
+  {
+    icon: Sparkles,
+    title: "Fresh Ingredients",
+    desc: "Sourced daily from local farms & spice markets.",
+  },
+  {
+    icon: Heart,
+    title: "Cozy Ambience",
+    desc: "Warm lighting, plush seating, Instagram-worthy corners.",
+  },
 ];
 
 const stats = [
@@ -45,10 +57,11 @@ export default function About() {
             A modern cafe with a <span className="text-gradient-gold">soulful heart</span>
           </h2>
           <p className="mt-6 text-muted-foreground leading-relaxed">
-            Born from a love for honest food and warm gatherings, Anantra is more than a cafe — it's a feeling.
-            We bring together the comfort of grandma's kitchen and the energy of a modern city space, served on
-            every plate. From slow-simmered Dal Makhani in pure desi ghee to wok-fired Hakka Noodles and the
-            creamiest mocktails — every detail is curated to make your visit unforgettable.
+            Born from a love for honest food and warm gatherings, Anantra is more than a cafe — it's
+            a feeling. We bring together the comfort of grandma's kitchen and the energy of a modern
+            city space, served on every plate. From slow-simmered Dal Makhani in pure desi ghee to
+            wok-fired Hakka Noodles and the creamiest mocktails — every detail is curated to make
+            your visit unforgettable.
           </p>
 
           <div className="mt-8 grid sm:grid-cols-2 gap-4">
@@ -80,13 +93,28 @@ export default function About() {
           className="relative h-[520px] lg:h-[600px]"
         >
           <div className="absolute top-0 left-0 w-3/5 h-2/3 rounded-3xl overflow-hidden shadow-card ring-1 ring-gold/20">
-            <img src={heroImg} alt="Interior" className="h-full w-full object-cover" loading="lazy" />
+            <img
+              src={heroImg}
+              alt="Interior"
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
           </div>
           <div className="absolute bottom-0 right-0 w-2/3 h-1/2 rounded-3xl overflow-hidden shadow-card ring-1 ring-gold/20 animate-float">
-            <img src={paneerImg} alt="Signature dish" className="h-full w-full object-cover" loading="lazy" />
+            <img
+              src={paneerImg}
+              alt="Signature dish"
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
           </div>
           <div className="absolute top-1/3 right-4 w-32 h-32 rounded-2xl overflow-hidden shadow-glow ring-2 ring-gold/40 hidden sm:block">
-            <img src={drinksImg} alt="Beverages" className="h-full w-full object-cover" loading="lazy" />
+            <img
+              src={drinksImg}
+              alt="Beverages"
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
           </div>
           <div className="absolute -bottom-4 left-4 glass rounded-2xl px-5 py-3 shadow-glow">
             <div className="text-2xl font-display text-gradient-gold">4.7 ★</div>
@@ -101,7 +129,9 @@ export default function About() {
             <div className="font-display text-3xl sm:text-4xl text-gradient-gold">
               <Counter to={s.value} suffix={s.suffix} />
             </div>
-            <div className="mt-2 text-xs sm:text-sm uppercase tracking-[0.18em] text-muted-foreground">{s.label}</div>
+            <div className="mt-2 text-xs sm:text-sm uppercase tracking-[0.18em] text-muted-foreground">
+              {s.label}
+            </div>
           </div>
         ))}
       </div>
